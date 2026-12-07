@@ -6,13 +6,18 @@ import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import java.util.List;
+
 public class OrderHistoryActivity
         extends AppCompatActivity {
 
     private TextView textOrderHistory;
 
     @Override
-    protected void onCreate(Bundle savedInstanceState) {
+    protected void onCreate(
+            Bundle savedInstanceState
+    ) {
+
         super.onCreate(savedInstanceState);
 
         setContentView(
@@ -29,16 +34,25 @@ public class OrderHistoryActivity
                         R.id.buttonHistoryBack
                 );
 
-        displayOrders();
-
-        buttonBack.setOnClickListener(v ->
-                finish()
+        buttonBack.setOnClickListener(
+                v -> finish()
         );
+    }
+
+    @Override
+    protected void onResume() {
+
+        super.onResume();
+
+        displayOrders();
     }
 
     private void displayOrders() {
 
-        if (OrderManager.getOrders().isEmpty()) {
+        List<Order> orders =
+                OrderManager.getOrders(this);
+
+        if (orders.isEmpty()) {
 
             textOrderHistory.setText(
                     "No orders yet."
@@ -50,44 +64,26 @@ public class OrderHistoryActivity
         StringBuilder history =
                 new StringBuilder();
 
-        for (OrderManager.Order order :
-                OrderManager.getOrders()) {
+        for (Order order : orders) {
 
-            history.append(
-                    "Order #"
-            );
+            history.append("Order #")
+                    .append(order.orderId)
+                    .append("\n");
 
-            history.append(
-                    order.orderId
-            );
+            history.append("Customer: ")
+                    .append(order.customerName)
+                    .append("\n");
 
-            history.append("\n");
+            history.append("Phone: ")
+                    .append(order.phone)
+                    .append("\n");
 
-            history.append(
-                    "Customer: "
-            );
+            history.append(order.items)
+                    .append("\n");
 
-            history.append(
-                    order.customerName
-            );
-
-            history.append("\n");
-
-            history.append(
-                    order.items
-            );
-
-            history.append("\n");
-
-            history.append(
-                    "Pickup: "
-            );
-
-            history.append(
-                    order.pickupTime
-            );
-
-            history.append("\n");
+            history.append("Pickup: ")
+                    .append(order.pickupTime)
+                    .append("\n");
 
             history.append(
                     String.format(
@@ -98,13 +94,8 @@ public class OrderHistoryActivity
 
             history.append("\n");
 
-            history.append(
-                    "Status: "
-            );
-
-            history.append(
-                    order.status
-            );
+            history.append("Status: ")
+                    .append(order.status);
 
             history.append(
                     "\n\n--------------------\n\n"
@@ -112,7 +103,7 @@ public class OrderHistoryActivity
         }
 
         textOrderHistory.setText(
-                history.toString()
+                history.toString().trim()
         );
     }
 }

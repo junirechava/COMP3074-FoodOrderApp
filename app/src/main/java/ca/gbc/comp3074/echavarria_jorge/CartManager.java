@@ -10,7 +10,12 @@ public class CartManager {
         public double price;
         public int quantity;
 
-        public CartItem(String name, double price, int quantity) {
+        public CartItem(
+                String name,
+                double price,
+                int quantity
+        ) {
+
             this.name = name;
             this.price = price;
             this.quantity = quantity;
@@ -21,20 +26,25 @@ public class CartManager {
         }
     }
 
-    private static final ArrayList<CartItem> items = new ArrayList<>();
+    private static final ArrayList<CartItem> items =
+            new ArrayList<>();
 
-    public static void addItem(String name, double price, int qty) {
+    public static void addItem(
+            String name,
+            double price,
+            int qty
+    ) {
 
-        // If the product already exists, increase its quantity
         for (CartItem item : items) {
 
             if (item.name.equals(name)) {
+
                 item.quantity += qty;
+
                 return;
             }
         }
 
-        // Otherwise add it as a new product
         items.add(
                 new CartItem(
                         name,
@@ -48,30 +58,68 @@ public class CartManager {
         return items;
     }
 
+    // Add one
+    public static void increaseQuantity(
+            CartItem item
+    ) {
+
+        item.quantity++;
+    }
+
+    // Remove one
+    public static void decreaseQuantity(
+            CartItem item
+    ) {
+
+        if (item.quantity > 1) {
+
+            item.quantity--;
+
+        } else {
+
+            items.remove(item);
+        }
+    }
+
+    // Remove product
+    public static void removeItem(
+            CartItem item
+    ) {
+
+        items.remove(item);
+    }
+
     public static double getSubtotal() {
 
         double subtotal = 0;
 
         for (CartItem item : items) {
-            subtotal += item.getSubtotal();
+
+            subtotal +=
+                    item.getSubtotal();
         }
 
         return subtotal;
     }
 
     public static double getTax() {
+
         return getSubtotal() * 0.13;
     }
 
     public static double getTotal() {
-        return getSubtotal() + getTax();
+
+        return getSubtotal()
+                + getTax();
     }
 
     public static boolean isEmpty() {
+
         return items.isEmpty();
     }
 
     public static void clearCart() {
+
         items.clear();
     }
 }

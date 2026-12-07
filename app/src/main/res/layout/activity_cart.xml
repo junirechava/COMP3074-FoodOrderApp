@@ -1,99 +1,117 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+
     android:background="#FFF8F2"
     android:fillViewport="true">
 
     <LinearLayout
+
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+
         android:orientation="vertical"
+
         android:padding="24dp">
 
         <TextView
+
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+
             android:text="Your Cart"
+
             android:textSize="30sp"
             android:textStyle="bold"
+
             android:textColor="#2B2B2B"
+
             android:gravity="center"
+
             android:layout_marginTop="25dp"
             android:layout_marginBottom="30dp" />
 
+
         <LinearLayout
+
+            android:id="@+id/cartItemsContainer"
+
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:background="#FFFFFF"
-            android:padding="22dp">
 
-            <TextView
-                android:id="@+id/textCartProduct"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Your cart is empty"
-                android:textSize="22sp"
-                android:textStyle="bold"
-                android:textColor="#222222" />
+            android:orientation="vertical" />
 
-            <TextView
-                android:id="@+id/textCartQuantity"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Quantity: 0"
-                android:textSize="17sp"
-                android:layout_marginTop="12dp" />
-
-            <TextView
-                android:id="@+id/textCartPrice"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Price: $0.00"
-                android:textSize="17sp"
-                android:layout_marginTop="8dp" />
-
-        </LinearLayout>
 
         <TextView
+
             android:id="@+id/textSubtotal"
+
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+
             android:text="Subtotal: $0.00"
+
             android:textSize="18sp"
-            android:layout_marginTop="30dp" />
+
+            android:layout_marginTop="16dp" />
+
 
         <TextView
+
             android:id="@+id/textTax"
+
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+
             android:text="HST (13%): $0.00"
+
             android:textSize="18sp"
+
             android:layout_marginTop="10dp" />
 
+
         <TextView
+
             android:id="@+id/textTotal"
+
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+
             android:text="Total: $0.00"
+
             android:textSize="22sp"
             android:textStyle="bold"
+
             android:textColor="#D35400"
+
             android:layout_marginTop="10dp" />
 
-        <Button
-            android:id="@+id/buttonCheckout"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Proceed to Checkout"
-            android:layout_marginTop="30dp" />
 
         <Button
-            android:id="@+id/buttonContinueShopping"
+
+            android:id="@+id/buttonCheckout"
+
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+
+            android:text="Proceed to Checkout"
+
+            android:layout_marginTop="30dp" />
+
+
+        <Button
+
+            android:id="@+id/buttonContinueShopping"
+
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+
             android:text="Continue Shopping"
+
             android:layout_marginTop="12dp" />
 
     </LinearLayout>

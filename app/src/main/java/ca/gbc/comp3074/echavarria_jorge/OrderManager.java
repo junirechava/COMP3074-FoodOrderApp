@@ -1,50 +1,20 @@
 package ca.gbc.comp3074.echavarria_jorge;
 
-import java.util.ArrayList;
+import android.content.Context;
+
+import java.util.List;
 
 public class OrderManager {
 
-    public static class Order {
-
-        public int orderId;
-        public String customerName;
-        public String phone;
-        public String pickupTime;
-        public String items;
-        public double total;
-        public String status;
-
-        public Order(
-                int orderId,
-                String customerName,
-                String phone,
-                String pickupTime,
-                String items,
-                double total,
-                String status
-        ) {
-            this.orderId = orderId;
-            this.customerName = customerName;
-            this.phone = phone;
-            this.pickupTime = pickupTime;
-            this.items = items;
-            this.total = total;
-            this.status = status;
-        }
-    }
-
-    private static final ArrayList<Order> orders =
-            new ArrayList<>();
-
-    private static int nextOrderId = 1;
-
     public static Order createOrder(
+            Context context,
             String customerName,
             String phone,
             String pickupTime
     ) {
 
-        StringBuilder itemSummary = new StringBuilder();
+        StringBuilder itemSummary =
+                new StringBuilder();
 
         for (CartManager.CartItem item :
                 CartManager.getItems()) {
@@ -56,22 +26,37 @@ public class OrderManager {
                     .append("\n");
         }
 
-        Order order = new Order(
-                nextOrderId++,
-                customerName,
-                phone,
-                pickupTime,
-                itemSummary.toString().trim(),
-                CartManager.getTotal(),
-                "Pending"
-        );
+        Order order = new Order();
 
-        orders.add(order);
+        order.customerName = customerName;
+        order.phone = phone;
+        order.pickupTime = pickupTime;
+        order.items =
+                itemSummary.toString().trim();
+
+        order.total =
+                CartManager.getTotal();
+
+        order.status = "Pending";
+
+        long newId =
+                AppDatabase
+                        .getInstance(context)
+                        .orderDao()
+                        .insert(order);
+
+        order.orderId = (int) newId;
 
         return order;
     }
 
-    public static ArrayList<Order> getOrders() {
-        return orders;
+    public static List<Order> getOrders(
+            Context context
+    ) {
+
+        return AppDatabase
+                .getInstance(context)
+                .orderDao()
+                .getAllOrders();
     }
 }

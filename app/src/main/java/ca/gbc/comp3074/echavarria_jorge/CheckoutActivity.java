@@ -1,46 +1,60 @@
 package ca.gbc.comp3074.echavarria_jorge;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-public class CheckoutActivity extends AppCompatActivity {
+public class CheckoutActivity
+        extends AppCompatActivity {
 
     private EditText editCustomerName;
     private EditText editPhone;
     private EditText editPickupTime;
 
-    private TextView textCheckoutTotal;
-
-    private Button buttonPlaceOrder;
-    private Button buttonBackCart;
-
     @Override
-    protected void onCreate(Bundle savedInstanceState) {
+    protected void onCreate(
+            Bundle savedInstanceState
+    ) {
+
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_checkout);
+
+        setContentView(
+                R.layout.activity_checkout
+        );
 
         editCustomerName =
-                findViewById(R.id.editCustomerName);
+                findViewById(
+                        R.id.editCustomerName
+                );
 
         editPhone =
-                findViewById(R.id.editPhone);
+                findViewById(
+                        R.id.editPhone
+                );
 
         editPickupTime =
-                findViewById(R.id.editPickupTime);
+                findViewById(
+                        R.id.editPickupTime
+                );
 
-        textCheckoutTotal =
-                findViewById(R.id.textCheckoutTotal);
+        TextView textCheckoutTotal =
+                findViewById(
+                        R.id.textCheckoutTotal
+                );
 
-        buttonPlaceOrder =
-                findViewById(R.id.buttonPlaceOrder);
+        Button buttonPlaceOrder =
+                findViewById(
+                        R.id.buttonPlaceOrder
+                );
 
-        buttonBackCart =
-                findViewById(R.id.buttonBackCart);
+        Button buttonBackCart =
+                findViewById(
+                        R.id.buttonBackCart
+                );
 
         textCheckoutTotal.setText(
                 String.format(
@@ -49,28 +63,34 @@ public class CheckoutActivity extends AppCompatActivity {
                 )
         );
 
-        buttonPlaceOrder.setOnClickListener(v ->
-                validateOrder()
+        buttonPlaceOrder.setOnClickListener(
+                v -> validateOrder()
         );
 
-        buttonBackCart.setOnClickListener(v ->
-                finish()
+        buttonBackCart.setOnClickListener(
+                v -> finish()
         );
     }
 
     private void validateOrder() {
 
         String customerName =
-                editCustomerName.getText()
-                        .toString().trim();
+                editCustomerName
+                        .getText()
+                        .toString()
+                        .trim();
 
         String phone =
-                editPhone.getText()
-                        .toString().trim();
+                editPhone
+                        .getText()
+                        .toString()
+                        .trim();
 
         String pickupTime =
-                editPickupTime.getText()
-                        .toString().trim();
+                editPickupTime
+                        .getText()
+                        .toString()
+                        .trim();
 
         if (customerName.isEmpty()) {
 
@@ -99,8 +119,14 @@ public class CheckoutActivity extends AppCompatActivity {
             return;
         }
 
-        OrderManager.Order order =
+        if (CartManager.isEmpty()) {
+            finish();
+            return;
+        }
+
+        Order order =
                 OrderManager.createOrder(
+                        this,
                         customerName,
                         phone,
                         pickupTime
@@ -108,8 +134,8 @@ public class CheckoutActivity extends AppCompatActivity {
 
         CartManager.clearCart();
 
-        android.content.Intent intent =
-                new android.content.Intent(
+        Intent intent =
+                new Intent(
                         CheckoutActivity.this,
                         OrderConfirmationActivity.class
                 );
